@@ -1,0 +1,58 @@
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>t</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #7fb5e0;
+        font: 12px monospace;
+        padding: 20px;
+      }
+      .r {
+        margin-bottom: 22px;
+      }
+      .l {
+        margin-bottom: 6px;
+      }
+      img {
+        display: block;
+        width: 700px;
+      }
+      .f1 img {
+        filter: invert(1) hue-rotate(180deg) saturate(1.4) brightness(1.12)
+          contrast(1.15);
+      }
+      .f2 img {
+        filter: saturate(0) invert(1) contrast(1.5);
+      }
+      .f3 img {
+        filter: invert(1) brightness(1.7) contrast(1.7) saturate(0);
+      }
+      .f4 img {
+        filter: invert(1) contrast(3) brightness(0.9);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="r f1">
+      <div class="l">f1 invert hue-rotate (current)</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r f2">
+      <div class="l">f2 saturate0 invert contrast1.5</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r f3">
+      <div class="l">f3 invert bright1.7 contrast1.7</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r f4">
+      <div class="l">f4 invert contrast3</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+  </body>
+</html>

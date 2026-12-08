@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>t2</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #7fb5e0;
+        font: 12px monospace;
+        padding: 18px;
+      }
+      .r {
+        margin-bottom: 20px;
+      }
+      .l {
+        margin-bottom: 5px;
+      }
+      img {
+        display: block;
+        width: 640px;
+      }
+      /* A: no saturate, keeps blue but empties may tint */
+      .a img {
+        filter: invert(1) brightness(1.6) contrast(2.1);
+      }
+      /* B: push toward white then re-tint only mid-tones */
+      .b img {
+        filter: invert(1) brightness(1.75) contrast(2.4) hue-rotate(180deg);
+      }
+      /* C: keep colour, strong contrast so empties blow out white */
+      .c img {
+        filter: invert(1) brightness(1.55) contrast(2.6) saturate(1.6);
+      }
+      /* D: split approach via drop shadow not possible; brighten whites */
+      .d img {
+        filter: invert(1) brightness(2) contrast(1.9) saturate(1.4);
+      }
+      /* E: original colour hue-rotate but much brighter so empties go pure white */
+      .e img {
+        filter: invert(1) hue-rotate(180deg) brightness(1.9) contrast(2.2)
+          saturate(1.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="r a">
+      <div class="l">A no-saturate bright1.6 contrast2.1</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r b">
+      <div class="l">B bright1.75 contrast2.4 hue180</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r c">
+      <div class="l">C bright1.55 contrast2.6 sat1.6</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r d">
+      <div class="l">D bright2 contrast1.9 sat1.4</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+    <div class="r e">
+      <div class="l">E hue180 bright1.9 contrast2.2 sat1.3</div>
+      <img src="https://ghchart.rshah.org/168cff/cleophus18" />
+    </div>
+  </body>
+</html>

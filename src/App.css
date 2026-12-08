@@ -1,22 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --ink: #ffffff;
-  --muted: #a9c8e8;
-  --line: #123b63;
-  --paper: #02070d;
-  --lime: #168cff;
-  --lime-dark: #0b5ca8;
-  --lavender: #0b3764;
-  --blue: #1268b5;
-  --orange: #0b4f8a;
-  --cyan: #55e6ff;
-  --violet: #8b5cf6;
-  --pink: #ff4d8d;
-  --yellow: #ffd166;
-  --gold: #f2c14e;
-  --gold-soft: #ffe9a8;
-  --gold-deep: #b07c1c;
+  --ink: #171612;
+  --muted: #655f53;
+  --line: #e8dfcb;
+  --paper: #fffdf8;
+  --lime: #c99a35;
+  --lime-dark: #9b711d;
+  --lavender: #f2ead9;
+  --blue: #d7b66a;
+  --orange: #2a2720;
+  --cyan: #b88620;
+  --violet: #e7d8b5;
+  --pink: #d7bd85;
+  --yellow: #dfc477;
+  --gold: #b88620;
+  --gold-soft: #e4cf9e;
+  --gold-deep: #8b6416;
 }
 
 * {
@@ -29,7 +29,7 @@ html {
 
 body {
   margin: 0;
-  background: #000000;
+  background: var(--paper);
   color: var(--ink);
   overflow-x: hidden;
 }
@@ -42,21 +42,19 @@ body {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 18% 12%, #05224f 0%, transparent 62%),
-    radial-gradient(ellipse 60% 45% at 88% 78%, #062a5c 0%, transparent 64%),
-    #000000;
+    radial-gradient(ellipse 70% 55% at 18% 12%, rgba(201, 154, 53, 0.055) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 45% at 88% 78%, rgba(215, 182, 106, 0.045) 0%, transparent 64%),
+    var(--paper);
 }
 
-/* Drifting nebula clouds. Kept dark and low-opacity so the site stays
-   near-black, with the motion fast enough to actually be visible. */
+/* Soft gold clouds and a quiet grid keep the white surface from feeling flat. */
 .space-nebula {
   position: absolute;
   inset: -45%;
   background:
-    radial-gradient(circle at 25% 30%, rgba(20, 78, 150, 0.5) 0%, transparent 40%),
-    radial-gradient(circle at 72% 62%, rgba(40, 30, 110, 0.34) 0%, transparent 38%),
-    radial-gradient(circle at 45% 85%, rgba(18, 88, 130, 0.28) 0%, transparent 36%),
-    radial-gradient(circle at 88% 22%, rgba(140, 105, 30, 0.16) 0%, transparent 32%);
+    radial-gradient(circle at 25% 30%, rgba(201, 154, 53, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 72% 62%, rgba(215, 182, 106, 0.06) 0%, transparent 38%),
+    radial-gradient(circle at 45% 85%, rgba(184, 134, 32, 0.04) 0%, transparent 36%);
   animation: nebula-drift 26s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
@@ -82,8 +80,8 @@ body {
   position: absolute;
   inset: -25%;
   background-image:
-    linear-gradient(rgba(85, 230, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(85, 230, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(139, 100, 22, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 100, 22, 0.025) 1px, transparent 1px);
   background-size: 84px 84px;
   mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 0%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 0%, transparent 78%);
@@ -109,42 +107,35 @@ body {
 .star {
   position: absolute;
   border-radius: 50%;
-  background: #9fc8ea;
+  background: #b6a783;
   animation-name: star-rise;
   animation-iteration-count: infinite;
   animation-timing-function: linear;
 }
-
 .star.layer-0 {
-  opacity: 0.35;
+  opacity: 0.28;
 }
-
 .star.layer-1 {
-  opacity: 0.55;
-  box-shadow: 0 0 3px rgba(85, 230, 255, 0.45);
+  opacity: 0.45;
+  box-shadow: 0 0 3px rgba(184, 134, 32, 0.22);
 }
-
 .star.layer-2 {
-  background: #d8b45e;
-  opacity: 0.75;
-  box-shadow: 0 0 5px rgba(242, 193, 78, 0.55);
+  background: #b88620;
+  opacity: 0.4;
+  box-shadow: 0 0 5px rgba(184, 134, 32, 0.24);
 }
-
 /* Stars drift upward and fade in/out, so the field visibly travels. */
 @keyframes star-rise {
   0% {
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
-
   15% {
-    opacity: 0.85;
+    opacity: 0.7;
   }
-
   85% {
-    opacity: 0.85;
+    opacity: 0.7;
   }
-
   100% {
     transform: translate3d(-18px, -110px, 0);
     opacity: 0;
@@ -155,7 +146,7 @@ body {
 .space-orbit {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid rgba(85, 230, 255, 0.09);
+  border: 1px solid rgba(184, 134, 32, 0.05);
   will-change: transform;
 }
 
@@ -164,17 +155,16 @@ body {
   height: 115vmax;
   top: -42vmax;
   left: -28vmax;
-  background: radial-gradient(circle, rgba(16, 68, 132, 0.16) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(184, 134, 32, 0.035) 0%, transparent 60%);
   animation: orbit-spin 38s linear infinite;
 }
-
 .orbit-b {
   width: 74vmax;
   height: 74vmax;
   bottom: -32vmax;
   right: -20vmax;
-  border-color: rgba(242, 193, 78, 0.08);
-  background: radial-gradient(circle, rgba(120, 88, 24, 0.1) 0%, transparent 58%);
+  border-color: rgba(184, 134, 32, 0.05);
+  background: radial-gradient(circle, rgba(184, 134, 32, 0.03) 0%, transparent 58%);
   animation: orbit-spin 29s linear infinite reverse;
 }
 
@@ -184,13 +174,13 @@ body {
   }
 }
 
-/* Darkens the edges so content stays readable over the nebula */
+/* Softens the edges so the light texture stays in the background. */
 .space-vignette {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 85% 70% at 50% 45%,
-      transparent 22%,
-      rgba(0, 0, 0, 0.88) 100%);
+      transparent 14%,
+      rgba(255, 253, 248, 0.3) 100%);
 }
 
 /* Anyone who prefers less motion gets a still backdrop. */
@@ -213,8 +203,8 @@ body {
   justify-items: center;
   gap: 18px;
   background:
-    radial-gradient(circle at 50% 42%, #062042 0, transparent 30%),
-    #000000;
+    radial-gradient(circle at 50% 42%, rgba(201, 154, 53, 0.08) 0, transparent 30%),
+    var(--paper);
   animation: loading-screen-out 0.45s ease 2.7s forwards;
 }
 
@@ -233,7 +223,7 @@ body {
 
 .loading-screen p {
   margin: 0;
-  color: #2d6da8;
+  color: var(--gold-deep);
   font: 11px "DM Mono", monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -243,14 +233,14 @@ body {
   width: min(180px, 45vw);
   height: 2px;
   overflow: hidden;
-  background: #062342;
+  background: var(--line);
 }
 
 .loading-bar span {
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
   transform: scaleX(0);
   transform-origin: left;
   animation: loading-progress 2.7s ease-in-out forwards;
@@ -531,16 +521,78 @@ em {
   color: var(--cyan);
 }
 
-.contributions-image {
+/* ---------- Contribution grid (drawn in-page, not an image) ---------- */
+.contrib-grid {
+  margin-top: 18px;
+}
+.contrib-weeks {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.contrib-week {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+  flex: none;
+}
+.contrib-cell {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 92px;
-  object-fit: contain;
-  object-position: left center;
-  /* The chart service serves light cells on a light backing. Inverting turns
-     the empty days white and keeps the activity bars blue on the dark theme. */
-  filter: invert(1) hue-rotate(180deg) saturate(1.4) brightness(1.12) contrast(1.15);
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: #ffffff;
+}
+/* Filled days use increasingly rich golds; empty days stay light. */
+.contrib-cell.level-1 {
+  background: #9ad4ff;
+}
+.contrib-cell.level-2 {
+  background: #4aa8f0;
+}
+.contrib-cell.level-3 {
+  background: #168cff;
+}
+.contrib-cell.level-4 {
+  background: #0b5ca8;
+}
+/* Days that have not happened yet read as a dim outline, not activity. */
+.contrib-cell.is-future {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.contrib-cell.is-today {
+  box-shadow: 0 0 0 1px var(--cyan);
+}
+.contrib-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+  color: #2d6da8;
+  font: 500 10px "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.contrib-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.contrib-legend .contrib-cell {
+  width: 11px;
+  height: 11px;
+}
+.contrib-note {
+  margin: 0;
+  color: #2d6da8;
+  font: 500 11px "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .github-summary {
@@ -644,8 +696,8 @@ em {
   border: 1px solid rgba(85, 230, 255, 0.16);
   border-radius: 10px;
   background: linear-gradient(160deg,
-      rgba(4, 16, 38, 0.9) 0%,
-      rgba(0, 2, 6, 0.92) 100%);
+      rgba(2, 9, 22, 0.92) 0%,
+      rgba(0, 1, 4, 0.95) 100%);
   backdrop-filter: blur(3px);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
@@ -1587,16 +1639,6 @@ footer p {
   color: var(--ink);
 }
 
-.site-shell,
-.site-shell * {
-  color: #ffffff !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #ffffff !important;
-}
-
 @media (max-width: 800px) {
   .nav {
     padding: 0 6%;
@@ -1904,4 +1946,163 @@ textarea::placeholder {
   .socials {
     gap: 12px;
   }
+}
+
+.site-shell,
+.site-shell * {
+  color: var(--ink) !important;
+}
+
+.brand span,
+em,
+.section-number,
+.skill-group-icon,
+.skill-level,
+.phone-number,
+.contributions-heading a,
+.project-links span,
+.email-link span,
+.repo-icon,
+.repo-name,
+.github-stats strong,
+.age-scroll-cue,
+.portrait-label {
+  color: var(--gold-deep) !important;
+}
+
+.kicker,
+.profile-page-details,
+.hero-contact-alt,
+.contrib-foot,
+.contrib-note,
+.github-summary span,
+.about-page-content p,
+.skill-summary,
+.github-eyebrow,
+.github-handle,
+.github-bio,
+.github-stats,
+.repo-heading,
+.github-repository p,
+.repo-footer,
+.timeline-date,
+.contact-copy > p:not(.kicker):not(.section-number),
+footer {
+  color: var(--muted) !important;
+}
+
+.nav-cta,
+.lets-talk,
+.button.primary {
+  background: linear-gradient(135deg, #dfc477, #c99a35);
+}
+
+.lets-talk {
+  box-shadow: 0 8px 22px rgba(139, 100, 22, 0.16);
+}
+
+.lets-talk:hover {
+  box-shadow: 0 12px 26px rgba(139, 100, 22, 0.22);
+}
+
+.skill-group {
+  border-color: var(--line);
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 12px 30px rgba(40, 32, 14, 0.06);
+}
+
+.skill-group:hover {
+  border-color: rgba(184, 134, 32, 0.45);
+}
+
+.skill-summary,
+.contact-phone {
+  border-color: var(--line);
+}
+
+.skill-meter {
+  background: #eee8dc;
+}
+
+.skill-meter > span {
+  background: linear-gradient(90deg, #dfc477, #b88620);
+}
+
+.contrib-cell {
+  background: #f2ead9;
+}
+
+.contrib-cell.level-1 {
+  background: #e7d8b5;
+}
+
+.contrib-cell.level-2 {
+  background: #d7bd85;
+}
+
+.contrib-cell.level-3 {
+  background: #c99a35;
+}
+
+.contrib-cell.level-4 {
+  background: #8b6416;
+}
+
+.contrib-cell.is-future {
+  box-shadow: inset 0 0 0 1px rgba(139, 100, 22, 0.2);
+}
+
+.contrib-cell.is-today {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.project-card {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.project-card:hover {
+  box-shadow: 0 15px 30px rgba(40, 32, 14, 0.12);
+}
+
+.project-visual.violet {
+  background: linear-gradient(135deg, #e7d8b5, #c99a35);
+}
+
+.project-visual.blue {
+  background: linear-gradient(135deg, #d7bd85, #b88620);
+}
+
+.project-visual.orange {
+  background: linear-gradient(135deg, #dfc477, #b88620);
+}
+
+.tags span {
+  background: #f2ead9;
+}
+
+.profile-page-image {
+  outline-color: rgba(184, 134, 32, 0.5);
+}
+
+.button.ghost {
+  box-shadow: inset 0 0 0 1px rgba(139, 100, 22, 0.35);
+}
+
+.button.ghost:hover {
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.copy-email {
+  color: var(--ink) !important;
+}
+
+.copy-email:hover {
+  background: #dfc477;
+  color: var(--ink) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
 }

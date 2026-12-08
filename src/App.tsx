@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import "./App.css";
 import SpaceBackground from "./SpaceBackground";
+import ContributionGrid from "./ContributionGrid";
 import ctTechLogo from "./assets/CT TECH LOGO transparent.png";
 import webberImage from "./assets/Webber.jpeg";
 
@@ -197,9 +198,18 @@ function App() {
   useEffect(() => {
     const contributionRefresh = window.setInterval(
       () => setContributionVersion(Date.now()),
-      5 * 60 * 1000,
+      10 * 60 * 1000,
     );
-    return () => window.clearInterval(contributionRefresh);
+    const bumpContribution = () => {
+      if (document.visibilityState === "visible") {
+        setContributionVersion(Date.now());
+      }
+    };
+    document.addEventListener("visibilitychange", bumpContribution);
+    return () => {
+      window.clearInterval(contributionRefresh);
+      document.removeEventListener("visibilitychange", bumpContribution);
+    };
   }, []);
 
   useEffect(() => {
@@ -235,12 +245,23 @@ function App() {
 
     void loadGithubRepositories();
 
-    // Retry once after a short delay: the public GitHub API returns 403 when
-    // the shared IP is rate limited, which is usually temporary.
-    const retry = window.setTimeout(() => {
+    // Poll so the repo count and latest repo stay current without a reload.
+    const poll = window.setInterval(() => {
       void loadGithubRepositories();
-    }, 15000);
-    return () => window.clearTimeout(retry);
+    }, 60 * 1000);
+
+    // Also refresh the moment the tab is brought back to the foreground.
+    const onVisible = () => {
+      if (document.visibilityState === "visible") {
+        void loadGithubRepositories();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -315,7 +336,7 @@ function App() {
             <div className="profile-page-content">
               <div className="profile-page-copy">
                 <p className="kicker">Full-stack developer · South Africa</p>
-                <h1>Cleophus Zwivhuya Tshinyaleni</h1>
+                <h1>Cleophus Zwivhuya Tshinyelani</h1>
                 <div className="profile-page-details">
                   <span>Owner of CT Tech</span>
                   <span>Age</span>
@@ -345,7 +366,7 @@ function App() {
               <img
                 className="profile-page-image"
                 src={webberImage}
-                alt="Cleophus Zwivhuya Tshinyaleni"
+                alt="Cleophus Zwivhuya Tshinyelani"
               />
             </div>
             <div className="contributions">
@@ -359,10 +380,9 @@ function App() {
                   @{githubUsername} ↗
                 </a>
               </div>
-              <img
-                className="contributions-image"
-                src={`https://ghchart.rshah.org/168cff/${githubUsername}?v=${contributionVersion}`}
-                alt={`GitHub contribution activity for ${githubUsername}`}
+              <ContributionGrid
+                username={githubUsername}
+                version={contributionVersion}
               />
             </div>
             <div className="github-summary">

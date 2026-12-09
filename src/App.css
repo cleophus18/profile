@@ -1641,13 +1641,20 @@ footer p {
 
 @media (max-width: 800px) {
   .nav {
+    position: relative;
     padding: 0 6%;
   }
 
   .menu-toggle {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 4px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
   }
 
   .menu-toggle i {
@@ -1661,17 +1668,26 @@ footer p {
     display: none;
     position: absolute;
     z-index: 5;
-    top: 75px;
-    right: 5%;
+    top: calc(100% - 1px);
+    right: 16px;
+    width: min(260px, calc(100vw - 32px));
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
     background: var(--paper);
     padding: 20px;
     flex-direction: column;
     align-items: stretch;
-    box-shadow: 0 10px 25px #062342;
+    box-shadow: 0 10px 25px rgba(40, 32, 14, 0.14);
   }
 
   .nav nav.open {
     display: flex;
+  }
+
+  .nav nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
   .section {
@@ -1680,13 +1696,15 @@ footer p {
 
   .profile-page {
     min-height: calc(100vh - 75px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 38px;
     padding: 42px 6%;
     text-align: center;
   }
 
   .profile-page-content {
-    grid-template-columns: 1fr;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "image"
       "copy";
@@ -1697,6 +1715,16 @@ footer p {
   .profile-page-copy h1 {
     margin: 12px 0 24px;
     font-size: clamp(26px, 8vw, 42px);
+  }
+
+  .profile-page-copy,
+  .contributions,
+  .github-summary {
+    min-width: 0;
+  }
+
+  .profile-page-copy {
+    width: 100%;
   }
 
   .profile-page-copy .kicker {
@@ -1713,6 +1741,10 @@ footer p {
     margin-top: 22px;
     font-size: 13px;
     line-height: 1.7;
+  }
+
+  .hero-contact {
+    justify-content: center;
   }
 
   .profile-page-image {
@@ -1734,6 +1766,7 @@ footer p {
 
   .github-summary {
     justify-content: center;
+    flex-wrap: wrap;
     gap: 24px;
     margin-top: 22px;
     text-align: center;
@@ -1745,6 +1778,7 @@ footer p {
 
   .recent-repository a {
     font-size: 12px;
+    overflow-wrap: anywhere;
   }
 
   .age-page {
@@ -1945,6 +1979,33 @@ footer p {
 
   .socials {
     gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .lets-talk {
+    max-width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px;
+  }
+
+  .lets-talk-value {
+    max-width: 100%;
+    padding-left: 0;
+    border-left: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .lets-talk-arrow {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+  }
+
+  .email-link {
+    overflow-wrap: anywhere;
   }
 }
 

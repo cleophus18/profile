@@ -12,7 +12,7 @@ type Project = {
   tags: string[];
   accent: string;
   icon: string;
-  github: string;
+  github?: string;
   demo: string;
 };
 type GithubRepository = {
@@ -30,14 +30,23 @@ type SkillGroup = {
 
 const projects: Project[] = [
   {
-    title: "EXTROO clothing brand website",
+    title: "Touchline",
     description:
-      "A modern, responsive e-commerce experience for EXTROO, built to showcase the brand and make shopping feel effortless.",
+      "An interactive game project focused on bringing the Touchline experience to life through a polished digital product.",
     tags: ["React", "Next.js", "Node.js", "Firebase"],
     accent: "violet",
     icon: "✦",
     github: "https://github.com/",
     demo: "https://extrooww.app",
+  },
+  {
+    title: "QR Code Generator",
+    description:
+      "Create and download QR codes for links or text, generated privately in your browser.",
+    tags: ["React", "TypeScript", "QR codes", "Client-side"],
+    accent: "blue",
+    icon: "▦",
+    demo: "/qr-generator",
   },
 ];
 
@@ -508,7 +517,7 @@ function App() {
               </a>
             </div>
             <div className="project-grid">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <article
                   className="project-card"
                   key={project.title}
@@ -527,7 +536,8 @@ function App() {
                     <span className="visual-icon">{project.icon}</span>
                     <span className="visual-lines">////</span>
                     <span className="project-index">
-                      0{projects.indexOf(project) + 1} / 01
+                      {String(index + 1).padStart(2, "0")} /{" "}
+                      {String(projects.length).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="project-info">
@@ -539,10 +549,20 @@ function App() {
                       ))}
                     </div>
                     <div className="project-links">
-                      <a href={project.github} target="_blank" rel="noreferrer">
-                        GitHub <span>↗</span>
-                      </a>
-                      <a href={project.demo} target="_blank" rel="noreferrer">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          GitHub <span>↗</span>
+                        </a>
+                      )}
+                      <a
+                        href={project.demo}
+                        target={project.demo.startsWith("http") ? "_blank" : undefined}
+                        rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
+                      >
                         Live demo <span>↗</span>
                       </a>
                     </div>

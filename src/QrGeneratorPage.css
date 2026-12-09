@@ -1,0 +1,209 @@
+.qr-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 7.5%;
+}
+
+.qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 86px;
+  border-bottom: 1px solid var(--line);
+}
+
+.qr-back {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.qr-back:hover {
+  color: var(--gold-deep);
+}
+
+.qr-main {
+  flex: 1;
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: clamp(48px, 9vh, 96px) 0;
+}
+
+.qr-intro {
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+
+.qr-intro .kicker {
+  margin-bottom: 14px;
+}
+
+.qr-intro h1 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.07em;
+}
+
+.qr-intro > p:last-child {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.qr-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+  align-items: start;
+  gap: 36px;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 16px 40px rgba(40, 32, 14, 0.08);
+}
+
+.qr-form {
+  min-width: 0;
+  padding: 0;
+}
+
+.qr-form label {
+  margin: 0;
+  font-size: 13px;
+}
+
+.qr-form textarea {
+  min-height: 130px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font: 14px/1.5 "Manrope", "Segoe UI", sans-serif;
+}
+
+.qr-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(184, 134, 32, 0.16);
+  border-color: var(--gold);
+}
+
+.qr-form textarea::placeholder {
+  color: #8a8376;
+}
+
+.qr-help,
+.qr-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.qr-help {
+  color: var(--muted);
+}
+
+.qr-error {
+  color: #a32d20;
+}
+
+.qr-submit,
+.qr-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #dfc477, #c99a35);
+  color: var(--ink);
+  font: 700 13px "Manrope", "Segoe UI", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.qr-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.qr-result {
+  display: flex;
+  min-width: 0;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px dashed #d4c8ad;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.qr-image {
+  display: block;
+  width: min(100%, 256px);
+  height: auto;
+  border: 8px solid #fffdf8;
+  image-rendering: pixelated;
+}
+
+.qr-placeholder,
+.qr-result-label {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.qr-download {
+  margin-top: 14px;
+}
+
+.qr-footer {
+  justify-content: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .qr-page {
+    padding: 0 6%;
+  }
+
+  .qr-header {
+    min-height: 72px;
+  }
+
+  .qr-header .brand {
+    font-size: 21px;
+  }
+
+  .qr-back {
+    font-size: 12px;
+  }
+
+  .qr-tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .qr-result {
+    min-height: 220px;
+  }
+
+  .qr-footer {
+    padding: 20px 0;
+  }
+}

@@ -301,7 +301,7 @@ function App() {
         <div
           className="loading-screen"
           role="status"
-          aria-label="Loading CT Tech portfolio"
+          aria-label="Loading CleophusProfile"
         >
           <div className="loading-logo">
             <img src={ctTechLogo} alt="CT Tech" />
@@ -315,7 +315,7 @@ function App() {
         <header className="nav">
           <a className="brand" href="#age">
             <img className="brand-mark" src={ctTechLogo} alt="" />
-            Cleophus<span>.</span>
+            CleophusProfile<span>.</span>
           </a>
           <button
             className="menu-toggle"
@@ -699,7 +699,7 @@ function App() {
         </main>
         <footer>
           <a className="brand" href="#age">
-            Cleophus<span>.</span>
+            CleophusProfile<span>.</span>
           </a>
           <p>© 2025 Cleophus Zwivhuya Tshinyelani. Created by CT TECH.</p>
           <div className="socials">

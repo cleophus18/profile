@@ -25,7 +25,7 @@ type SkillGroup = {
   title: string;
   icon: string;
   summary: string;
-  skills: { name: string; level: number }[];
+  skills: string[];
 };
 
 const projects: Project[] = [
@@ -48,6 +48,15 @@ const projects: Project[] = [
     icon: "▦",
     demo: "/qr-generator",
   },
+  {
+    title: "Tic-Tac-Toe",
+    description:
+      "Challenge a browser-based opponent across four difficulty levels, from Easy to Impossible.",
+    tags: ["React", "TypeScript", "Game AI", "Minimax"],
+    accent: "orange",
+    icon: "✕ ○",
+    demo: "/tic-tac-toe",
+  },
 ];
 
 const birthDate = new Date(2007, 1, 18, 8, 43, 0);
@@ -65,9 +74,9 @@ const skillGroups: SkillGroup[] = [
     icon: "{ } ",
     summary: "The languages I reach for when solving problems.",
     skills: [
-      { name: "TypeScript", level: 85 },
-      { name: "JavaScript", level: 88 },
-      { name: "HTML5 & CSS3", level: 92 },
+      "TypeScript",
+      "JavaScript",
+      "HTML5 & CSS3",
     ],
   },
   {
@@ -75,11 +84,11 @@ const skillGroups: SkillGroup[] = [
     icon: "\u25a0",
     summary: "Building fast, responsive interfaces that feel effortless.",
     skills: [
-      { name: "React", level: 88 },
-      { name: "Next.js", level: 82 },
-      { name: "Vite", level: 85 },
-      { name: "Tailwind CSS", level: 80 },
-      { name: "Responsive design", level: 90 },
+      "React",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "Responsive design",
     ],
   },
   {
@@ -87,10 +96,10 @@ const skillGroups: SkillGroup[] = [
     icon: "\u2699",
     summary: "APIs and server logic that hold everything together.",
     skills: [
-      { name: "Node.js", level: 85 },
-      { name: "Express", level: 82 },
-      { name: "REST APIs", level: 84 },
-      { name: "Authentication & JWT", level: 75 },
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "Authentication & JWT",
     ],
   },
   {
@@ -98,8 +107,8 @@ const skillGroups: SkillGroup[] = [
     icon: "\u25a4",
     summary: "Storing, shaping and querying application data.",
     skills: [
-      { name: "Firebase / Firestore", level: 82 },
-      { name: "MongoDB", level: 78 },
+      "Firebase / Firestore",
+      "MongoDB",
     ],
   },
   {
@@ -107,12 +116,12 @@ const skillGroups: SkillGroup[] = [
     icon: "\u2692",
     summary: "The daily workflow behind every project I ship.",
     skills: [
-      { name: "Git & GitHub", level: 90 },
-      { name: "VS Code", level: 92 },
-      { name: "Postman", level: 80 },
-      { name: "Render / Vercel", level: 78 },
-      { name: "Figma", level: 72 },
-      { name: "Linux CLI", level: 70 },
+      "Git & GitHub",
+      "VS Code",
+      "Postman",
+      "Render / Vercel",
+      "Figma",
+      "Linux CLI",
     ],
   },
 ];
@@ -184,6 +193,7 @@ function AgeTimer() {
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [contributionVersion, setContributionVersion] = useState(() =>
     Date.now(),
   );
@@ -197,12 +207,20 @@ function App() {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
   const email = emailAddress;
 
   useEffect(() => {
     const loadingTimer = window.setTimeout(() => setIsLoading(false), 3000);
     return () => window.clearTimeout(loadingTimer);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const contributionRefresh = window.setInterval(
@@ -275,7 +293,31 @@ function App() {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const subject = `Website enquiry from ${contactName.trim()}`;
+    const body = [
+      `Name: ${contactName.trim()}`,
+      `Email: ${contactEmail.trim()}`,
+      "",
+      contactMessage.trim(),
+    ].join("\n");
+    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
+  };
+  const submitToWhatsApp = () => {
+    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
+      const form = document.querySelector<HTMLFormElement>(".contact form");
+      form?.reportValidity();
+      return;
+    }
+    const message = [
+      "Hello Cleophus,",
+      "",
+      `Name: ${contactName.trim()}`,
+      `Email: ${contactEmail.trim()}`,
+      "",
+      contactMessage.trim(),
+    ].join("\n");
+    window.open(`${whatsappLink}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
   const copyText = (value: string, done: (ok: boolean) => void) => {
     if (!navigator.clipboard) {
@@ -334,6 +376,18 @@ function App() {
                 {item}
               </a>
             ))}
+            <button
+              className="theme-toggle"
+              type="button"
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              aria-pressed={theme === "dark"}
+              onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
+            >
+              <span className="theme-toggle-icon" aria-hidden="true">
+                {theme === "light" ? "☾" : "☀"}
+              </span>
+              <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
+            </button>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>
               Let’s talk <span>↗</span>
             </a>
@@ -473,21 +527,8 @@ function App() {
                     <p className="skill-summary">{group.summary}</p>
                     <ul>
                       {group.skills.map((skill) => (
-                        <li key={skill.name}>
-                          <div className="skill-row">
-                            <span>{skill.name}</span>
-                            <span className="skill-level">{skill.level}%</span>
-                          </div>
-                          <div
-                            className="skill-meter"
-                            role="progressbar"
-                            aria-valuenow={skill.level}
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                            aria-label={`${skill.name} proficiency`}
-                          >
-                            <span style={{ width: `${skill.level}%` }} />
-                          </div>
+                        <li className="skill-tag" key={skill}>
+                          {skill}
                         </li>
                       ))}
                     </ul>
@@ -677,23 +718,53 @@ function App() {
             <form onSubmit={submit}>
               <label>
                 Name
-                <input required placeholder="Your name" />
+                <input
+                  required
+                  name="name"
+                  placeholder="Your name"
+                  value={contactName}
+                  onChange={(event) => setContactName(event.target.value)}
+                />
               </label>
               <label>
                 Email
-                <input required type="email" placeholder="you@email.com" />
+                <input
+                  required
+                  name="email"
+                  type="email"
+                  placeholder="you@email.com"
+                  value={contactEmail}
+                  onChange={(event) => setContactEmail(event.target.value)}
+                />
               </label>
               <label>
                 Message
                 <textarea
                   required
+                  name="message"
                   placeholder="Tell me a little about your project..."
                   rows={4}
+                  value={contactMessage}
+                  onChange={(event) => setContactMessage(event.target.value)}
                 />
               </label>
-              <button className="button primary" type="submit">
-                {sent ? "Message sent ✓" : "Send message ↗"}
-              </button>
+              <div className="contact-submit-actions">
+                <button className="button primary" type="submit">
+                  {sent ? "Email opened ✓" : "Send by email ↗"}
+                </button>
+                <button
+                  className="button ghost"
+                  type="button"
+                  onClick={submitToWhatsApp}
+                >
+                  Send by WhatsApp ↗
+                </button>
+              </div>
+              <p className="contact-form-status" role="status" aria-live="polite">
+                {sent
+                  ? "Your email app should open with the message ready to send."
+                  : "Choose email or WhatsApp to send your message."}
+              </p>
             </form>
           </section>
         </main>
@@ -710,7 +781,11 @@ function App() {
             >
               GitHub ↗
             </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.linkedin.com/in/cleophus-zwivhuya-tshinyelani-31348b37a/"
+              target="_blank"
+              rel="noreferrer"
+            >
               LinkedIn ↗
             </a>
             <a href={`mailto:${emailAddress}`}>Email ↗</a>

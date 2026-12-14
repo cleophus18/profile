@@ -3,12 +3,18 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import QrGeneratorPage from './QrGeneratorPage.tsx'
+import TicTacToePage from './TicTacToePage.tsx'
 
-const isQrGeneratorPage =
-  window.location.pathname.replace(/\/+$/, '') === '/qr-generator'
+const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {isQrGeneratorPage ? <QrGeneratorPage /> : <App />}
+    {currentPath === '/qr-generator' ? (
+      <QrGeneratorPage />
+    ) : currentPath === '/tic-tac-toe' ? (
+      <TicTacToePage />
+    ) : (
+      <App />
+    )}
   </StrictMode>,
 )

@@ -207,3 +207,28 @@
     padding: 20px 0;
   }
 }
+
+@media (max-width: 420px) {
+  .qr-page {
+    padding-inline: 4%;
+  }
+
+  .qr-header .brand {
+    max-width: 52%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .qr-intro h1 {
+    font-size: clamp(34px, 11vw, 44px);
+  }
+
+  .qr-tool {
+    padding: 18px 14px;
+  }
+
+  .qr-image {
+    width: min(100%, 220px);
+  }
+}

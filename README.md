@@ -1,6 +1,6 @@
 # CleophusProfile
 
-Personal portfolio for Cleophus Zwivhuya Tshinyalani, built with React, TypeScript, and Vite.
+Personal portfolio for Cleophus Zwivhuya Tshinyalani, built with React, TypeScript, and Vite. It includes a QR code generator and a Tic-Tac-Toe game with four computer difficulty levels.
 
 ## Development
 

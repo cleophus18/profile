@@ -49,6 +49,14 @@ const projects: Project[] = [
     demo: "https://frameforge-7731a.web.app/",
   },
   {
+    title: "Orbit Platform",
+    description: "Explore the Orbit Platform project website.",
+    tags: ["Web app", "Platform"],
+    accent: "violet",
+    icon: "◎",
+    demo: "https://orbit-platform-2026.web.app/",
+  },
+  {
     title: "QR Code Generator",
     description:
       "Create and download QR codes for links or text, generated privately in your browser.",
@@ -386,6 +394,9 @@ function App() {
                 {item}
               </a>
             ))}
+            <a href="/certificates" onClick={closeMenu}>
+              Certificates
+            </a>
             <button
               className="theme-toggle"
               type="button"
@@ -646,6 +657,9 @@ function App() {
                 Achievements &<br />
                 <em>milestones.</em>
               </h2>
+              <a className="text-link" href="/certificates">
+                View certificates <span>↗</span>
+              </a>
             </div>
             <div className="timeline">
               <div className="timeline-item">

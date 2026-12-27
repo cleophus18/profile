@@ -1,6 +1,13 @@
 import { useEffect } from "react";
 import SpaceBackground from "./SpaceBackground";
 import "./CertificatesPage.css";
+import firstCertificate from "../Certifications/63a818b1-84f8-4c21-b4b1-e465dfc563af.pdf?url";
+import secondCertificate from "../Certifications/a121d4fe-8b62-4109-8a4a-3666c3691f3c.pdf?url";
+
+const certificates = [
+  { title: "Certificate 1", file: firstCertificate },
+  { title: "Certificate 2", file: secondCertificate },
+];
 
 export default function CertificatesPage() {
   useEffect(() => {
@@ -32,28 +39,28 @@ export default function CertificatesPage() {
             </p>
           </div>
 
-          <section className="certificate-card" aria-labelledby="matlab-title">
-            <div className="certificate-preview" aria-label="Certificate scan not yet added">
-              <span className="certificate-preview-label">Certificate scan</span>
-              <span className="certificate-preview-mark" aria-hidden="true">
-                CT
-              </span>
-              <span className="certificate-preview-note">
-                Image not yet provided
-              </span>
-            </div>
-            <div className="certificate-details">
-              <p className="kicker">Academic achievement</p>
-              <h2 id="matlab-title">MATLAB qualification</h2>
-              <p>
-                Earned a MATLAB qualification while building practical
-                problem-solving and technical computing skills.
-              </p>
-              <span className="certificate-status">
-                Certificate image can be added when available
-              </span>
-            </div>
-          </section>
+          <div className="certificate-grid">
+            {certificates.map((certificate) => (
+              <article className="certificate-card" key={certificate.title}>
+                <iframe
+                  className="certificate-document"
+                  src={certificate.file}
+                  title={certificate.title}
+                />
+                <div className="certificate-details">
+                  <h2>{certificate.title}</h2>
+                  <a
+                    className="certificate-open"
+                    href={certificate.file}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open certificate <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </main>
       </div>
     </>

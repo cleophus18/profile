@@ -40,6 +40,15 @@ const projects: Project[] = [
     demo: "https://extrooww.app",
   },
   {
+    title: "Frameforge",
+    description:
+      "A browser-based creative video studio to import footage, build timelines, and export finished edits.",
+    tags: ["Video editing", "Creative tools", "Web app"],
+    accent: "blue",
+    icon: "▶",
+    demo: "https://frameforge-7731a.web.app/",
+  },
+  {
     title: "QR Code Generator",
     description:
       "Create and download QR codes for links or text, generated privately in your browser.",
@@ -76,6 +85,7 @@ const skillGroups: SkillGroup[] = [
     skills: [
       "TypeScript",
       "JavaScript",
+      "Java",
       "HTML5 & CSS3",
     ],
   },
@@ -371,7 +381,7 @@ function App() {
             <i />
           </button>
           <nav className={menuOpen ? "open" : ""}>
-            {["About", "Projects", "Experience", "Contact"].map((item) => (
+            {["Skills", "Projects", "Achievements", "Contact"].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
                 {item}
               </a>
@@ -409,6 +419,30 @@ function App() {
                   I’m here to help make South Africa more tech-based by building
                   useful, accessible digital products.
                 </p>
+                <a
+                  className="current-project"
+                  href="https://frameforge-7731a.web.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Currently working on Frameforge. Open the project."
+                >
+                  <span
+                    className="current-project-indicator"
+                    aria-hidden="true"
+                  />
+                  <span className="current-project-copy">
+                    <span className="current-project-label">
+                      Currently working on
+                    </span>
+                    <strong className="current-project-name">Frameforge</strong>
+                    <span className="current-project-description">
+                      A creative video-editing studio.
+                    </span>
+                  </span>
+                  <span className="current-project-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
                 <div className="hero-contact">
                   <a
                     className="lets-talk"
@@ -479,14 +513,14 @@ function App() {
               </div>
             </div>
           </section>
-          <section className="about-page section" id="about">
-            <div className="section-intro">
+          <section className="about-page section" id="skills">
+            <div className="section-intro skills-intro">
               <span className="section-number">01</span>
-              <p className="kicker">About me</p>
+              <p className="kicker">Skills & tools</p>
               <h2>
-                Building with
+                My skills.
                 <br />
-                <em>purpose.</em>
+                <em>What I build with.</em>
               </h2>
             </div>
             <div className="about-page-content">
@@ -506,15 +540,6 @@ function App() {
               </p>
             </div>
             <div className="skills">
-              <div className="skills-heading">
-                <span className="section-number">02</span>
-                <p className="kicker">Skills & tools</p>
-                <h3>
-                  What I build
-                  <br />
-                  <em>with.</em>
-                </h3>
-              </div>
               <div className="skill-grid">
                 {skillGroups.map((group) => (
                   <article className="skill-group" key={group.title}>
@@ -540,7 +565,7 @@ function App() {
           <section className="projects section" id="projects">
             <div className="section-heading">
               <div>
-                <span className="section-number">03</span>
+                <span className="section-number">02</span>
                 <p className="kicker">Selected work</p>
                 <h2>
                   Things I’ve
@@ -613,13 +638,13 @@ function App() {
             </div>
           </section>
 
-          <section className="experience section" id="experience">
+          <section className="experience section" id="achievements">
             <div className="section-intro">
-              <span className="section-number">04</span>
-              <p className="kicker">Education & experience</p>
+              <span className="section-number">03</span>
+              <p className="kicker">Achievements</p>
               <h2>
-                Experience &<br />
-                <em>education.</em>
+                Achievements &<br />
+                <em>milestones.</em>
               </h2>
             </div>
             <div className="timeline">
@@ -665,7 +690,7 @@ function App() {
 
           <section className="contact section" id="contact">
             <div className="contact-copy">
-              <span className="section-number">05</span>
+              <span className="section-number">04</span>
               <p className="kicker">Have a project in mind?</p>
               <h2>
                 Let’s make

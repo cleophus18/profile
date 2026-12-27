@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import CertificatesPage from './CertificatesPage.tsx'
 import QrGeneratorPage from './QrGeneratorPage.tsx'
 import TicTacToePage from './TicTacToePage.tsx'
 
@@ -11,6 +12,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {currentPath === '/qr-generator' ? (
       <QrGeneratorPage />
+    ) : currentPath === '/certificates' ? (
+      <CertificatesPage />
     ) : currentPath === '/tic-tac-toe' ? (
       <TicTacToePage />
     ) : (

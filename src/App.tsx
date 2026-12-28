@@ -5,6 +5,7 @@ import SpaceBackground from "./SpaceBackground";
 import ContributionGrid from "./ContributionGrid";
 import ctTechLogo from "./assets/CT TECH LOGO transparent.png";
 import webberImage from "./assets/Webber.jpeg";
+import { submitEnquiry } from "./services/orbitApi";
 
 type Project = {
   title: string;
@@ -222,11 +223,16 @@ function App() {
     useState<GithubRepository | null>(null);
   const [githubLoadError, setGithubLoadError] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
+  const [contactSubject, setContactSubject] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const email = emailAddress;
 
@@ -309,20 +315,47 @@ function App() {
     };
   }, []);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = `Website enquiry from ${contactName.trim()}`;
-    const body = [
-      `Name: ${contactName.trim()}`,
-      `Email: ${contactEmail.trim()}`,
-      "",
-      contactMessage.trim(),
-    ].join("\n");
-    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmissionStatus(null);
+    try {
+      const result = await submitEnquiry({
+        name: contactName.trim(),
+        email: contactEmail.trim(),
+        subject: contactSubject.trim(),
+        message: contactMessage.trim(),
+      });
+      setSubmissionStatus({
+        type: "success",
+        message: result.notificationSent === false
+          ? "Your enquiry was received, but its email notification could not be sent."
+          : "Your enquiry was received successfully.",
+      });
+      setContactName("");
+      setContactEmail("");
+      setContactSubject("");
+      setContactMessage("");
+    } catch (error) {
+      setSubmissionStatus({
+        type: "error",
+        message: error instanceof Error
+          ? error.message
+          : "Your enquiry could not be sent. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   const submitToWhatsApp = () => {
-    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
+    if (
+      !contactName.trim() ||
+      !contactEmail.trim() ||
+      !contactSubject.trim() ||
+      !contactMessage.trim()
+    ) {
       const form = document.querySelector<HTMLFormElement>(".contact form");
       form?.reportValidity();
       return;
@@ -332,6 +365,7 @@ function App() {
       "",
       `Name: ${contactName.trim()}`,
       `Email: ${contactEmail.trim()}`,
+      `Subject: ${contactSubject.trim()}`,
       "",
       contactMessage.trim(),
     ].join("\n");
@@ -754,7 +788,7 @@ function App() {
                 </div>
               </div>
             </div>
-            <form onSubmit={submit}>
+            <form onSubmit={submit} aria-busy={isSubmitting}>
               <label>
                 Name
                 <input
@@ -777,6 +811,16 @@ function App() {
                 />
               </label>
               <label>
+                Subject
+                <input
+                  required
+                  name="subject"
+                  placeholder="What is this about?"
+                  value={contactSubject}
+                  onChange={(event) => setContactSubject(event.target.value)}
+                />
+              </label>
+              <label>
                 Message
                 <textarea
                   required
@@ -788,8 +832,12 @@ function App() {
                 />
               </label>
               <div className="contact-submit-actions">
-                <button className="button primary" type="submit">
-                  {sent ? "Email opened ✓" : "Send by email ↗"}
+                <button
+                  className="button primary"
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending…" : "Send enquiry ↗"}
                 </button>
                 <button
                   className="button ghost"
@@ -799,10 +847,13 @@ function App() {
                   Send by WhatsApp ↗
                 </button>
               </div>
-              <p className="contact-form-status" role="status" aria-live="polite">
-                {sent
-                  ? "Your email app should open with the message ready to send."
-                  : "Choose email or WhatsApp to send your message."}
+              <p
+                className="contact-form-status"
+                role={submissionStatus?.type === "error" ? "alert" : "status"}
+                aria-live={submissionStatus?.type === "error" ? "assertive" : "polite"}
+              >
+                {submissionStatus?.message ??
+                  "Choose email or WhatsApp to send your message."}
               </p>
             </form>
           </section>

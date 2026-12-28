@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchGithubJson } from "./services/githubApi";
 
 /**
  * A GitHub-style contribution grid drawn in the page instead of loaded as an
@@ -76,17 +77,9 @@ export default function ContributionGrid({ username, version }: Props) {
 
     const load = async () => {
       try {
-        const response = await fetch(
+        const events = await fetchGithubJson<{ created_at?: string }[]>(
           `https://api.github.com/users/${username}/events/public?per_page=100&page=1`,
         );
-        // A 403 here means the shared IP hit GitHub's unauthenticated rate
-        // limit. Surface it rather than drawing an empty grid. The 60/hour
-        // quota is why this polls slowly instead of on every render.
-        if (!response.ok) {
-          if (!cancelled) setStatus("error");
-          return;
-        }
-        const events = (await response.json()) as { created_at?: string }[];
         if (cancelled) return;
         const counts = countByDay(
           events
@@ -117,8 +110,8 @@ export default function ContributionGrid({ username, version }: Props) {
     <div className="contrib-grid" aria-label="GitHub contribution activity">
       {status === "error" ? (
         <p className="contrib-note">
-          Contribution activity is temporarily unavailable — GitHub limits how
-          often this can be read.
+          Recent contribution activity is unavailable right now. You can still
+          visit my GitHub profile above.
         </p>
       ) : (
         <>

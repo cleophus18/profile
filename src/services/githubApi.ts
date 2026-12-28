@@ -45,6 +45,18 @@ function browserStorage(): CacheStore | undefined {
   }
 }
 
+function getRetryAfterTime(value: string | null, now: number) {
+  if (!value) return undefined;
+
+  const seconds = Number(value);
+  if (/^\d+(?:\.\d+)?$/.test(value.trim()) && Number.isFinite(seconds)) {
+    return now + Math.max(0, seconds * 1000);
+  }
+
+  const date = Date.parse(value);
+  return Number.isFinite(date) && date > now ? date : undefined;
+}
+
 export function createGithubApi({
   fetcher = (url) => fetch(url),
   storage = browserStorage(),
@@ -107,9 +119,9 @@ export function createGithubApi({
   };
 
   const setRateLimitReset = (resetAt: number) => {
-    rateLimitResetAt = resetAt;
+    rateLimitResetAt = Math.max(resetAt, readRateLimitReset());
     try {
-      storage?.setItem(RATE_LIMIT_KEY, String(resetAt));
+      storage?.setItem(RATE_LIMIT_KEY, String(rateLimitResetAt));
     } catch {
       // The in-memory cooldown remains effective for this page.
     }
@@ -154,6 +166,7 @@ export function createGithubApi({
     const request = (async () => {
       try {
         const response = await fetcher(url);
+        const requestTime = now();
         const remainingHeader = response.headers.get("X-RateLimit-Remaining");
         const remaining = remainingHeader === null
           ? Number.NaN
@@ -162,29 +175,48 @@ export function createGithubApi({
         const resetSeconds = resetHeader === null
           ? Number.NaN
           : Number(resetHeader);
+        const retryAfterAt = getRetryAfterTime(
+          response.headers.get("Retry-After"),
+          requestTime,
+        );
+        const primaryResetAt = remaining === 0
+          ? Number.isFinite(resetSeconds) && resetSeconds * 1000 > requestTime
+            ? resetSeconds * 1000
+            : requestTime + SECONDARY_RATE_LIMIT_COOLDOWN_MS
+          : undefined;
 
-        if (remaining === 0) {
-          setRateLimitReset(
-            Number.isFinite(resetSeconds) && resetSeconds * 1000 > now()
-              ? resetSeconds * 1000
-              : now() + SECONDARY_RATE_LIMIT_COOLDOWN_MS,
-          );
+        if (primaryResetAt !== undefined) {
+          setRateLimitReset(primaryResetAt);
+        }
+        if (retryAfterAt !== undefined && retryAfterAt > requestTime) {
+          setRateLimitReset(retryAfterAt);
         }
 
         if (!response.ok) {
-          if (response.status === 403) {
+          if (response.status === 403 || response.status === 429) {
             const message = await getErrorMessage(response);
             const secondaryLimit =
               message.includes("secondary rate limit") ||
               message.includes("rate limit exceeded");
-            if (remaining !== 0 && secondaryLimit) {
-              setRateLimitReset(now() + SECONDARY_RATE_LIMIT_COOLDOWN_MS);
-            } else if (remaining !== 0) {
+            const rateLimited =
+              response.status === 429 ||
+              remaining === 0 ||
+              secondaryLimit ||
+              retryAfterAt !== undefined;
+            if (
+              rateLimited &&
+              primaryResetAt === undefined &&
+              retryAfterAt === undefined
+            ) {
+              setRateLimitReset(
+                requestTime + SECONDARY_RATE_LIMIT_COOLDOWN_MS,
+              );
+            } else if (!rateLimited) {
               forbiddenUntil.set(url, now() + FORBIDDEN_COOLDOWN_MS);
             }
             throw new GithubApiError(
-              403,
-              remaining === 0 || secondaryLimit,
+              response.status,
+              rateLimited,
             );
           }
           throw new GithubApiError(response.status, false);

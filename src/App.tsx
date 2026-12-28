@@ -6,6 +6,7 @@ import ContributionGrid from "./ContributionGrid";
 import ctTechLogo from "./assets/CT TECH LOGO transparent.png";
 import webberImage from "./assets/Webber.jpeg";
 import { submitEnquiry } from "./services/orbitApi";
+import { fetchGithubJson } from "./services/githubApi";
 
 type Project = {
   title: string;
@@ -266,25 +267,16 @@ function App() {
   useEffect(() => {
     const loadGithubRepositories = async () => {
       try {
-        const profileResponse = await fetch(
+        const profile = await fetchGithubJson<{
+          public_repos: number;
+        }>(
           `https://api.github.com/users/${githubUsername}`,
         );
-        if (!profileResponse.ok) {
-          throw new Error("Unable to load GitHub profile");
-        }
-        const profile = (await profileResponse.json()) as {
-          public_repos: number;
-        };
         setGithubRepositoryCount(profile.public_repos);
 
-        const repositoriesResponse = await fetch(
+        const repositories = await fetchGithubJson<GithubRepository[]>(
           `https://api.github.com/users/${githubUsername}/repos?sort=updated&direction=desc&per_page=1`,
         );
-        if (!repositoriesResponse.ok) {
-          throw new Error("Unable to load GitHub repositories");
-        }
-        const repositories =
-          (await repositoriesResponse.json()) as GithubRepository[];
         setRecentRepository(repositories[0] ?? null);
         setGithubLoadError(false);
       } catch {
@@ -296,11 +288,6 @@ function App() {
 
     void loadGithubRepositories();
 
-    // Poll so the repo count and latest repo stay current without a reload.
-    const poll = window.setInterval(() => {
-      void loadGithubRepositories();
-    }, 60 * 1000);
-
     // Also refresh the moment the tab is brought back to the foreground.
     const onVisible = () => {
       if (document.visibilityState === "visible") {
@@ -310,7 +297,6 @@ function App() {
     document.addEventListener("visibilitychange", onVisible);
 
     return () => {
-      window.clearInterval(poll);
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);

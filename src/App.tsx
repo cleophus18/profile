@@ -308,7 +308,7 @@ function App() {
     setIsSubmitting(true);
     setSubmissionStatus(null);
     try {
-      const result = await submitEnquiry({
+      await submitEnquiry({
         name: contactName.trim(),
         email: contactEmail.trim(),
         subject: contactSubject.trim(),
@@ -316,20 +316,17 @@ function App() {
       });
       setSubmissionStatus({
         type: "success",
-        message: result.notificationSent === false
-          ? "Your enquiry was received, but its email notification could not be sent."
-          : "Your enquiry was received successfully.",
+        message:
+          "Thank you for contacting CT TECH! Your enquiry has been received successfully. We will review your message and get back to you as soon as possible.",
       });
       setContactName("");
       setContactEmail("");
       setContactSubject("");
       setContactMessage("");
-    } catch (error) {
+    } catch {
       setSubmissionStatus({
         type: "error",
-        message: error instanceof Error
-          ? error.message
-          : "Your enquiry could not be sent. Please try again.",
+        message: "We couldn't confirm that your enquiry was saved. Please try again.",
       });
     } finally {
       setIsSubmitting(false);

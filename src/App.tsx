@@ -317,7 +317,7 @@ function App() {
       setSubmissionStatus({
         type: "success",
         message:
-          "Thank you for contacting CT TECH! Your enquiry has been received successfully. We will review your message and get back to you as soon as possible.",
+          "Thank you! Your enquiry has been received. We will get back to you soon.",
       });
       setContactName("");
       setContactEmail("");
@@ -326,7 +326,7 @@ function App() {
     } catch {
       setSubmissionStatus({
         type: "error",
-        message: "We couldn't confirm that your enquiry was saved. Please try again.",
+        message: "We couldn't submit your enquiry. Please try again.",
       });
     } finally {
       setIsSubmitting(false);

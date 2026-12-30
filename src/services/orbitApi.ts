@@ -31,7 +31,7 @@ export async function submitEnquiry(
     throw new Error("Unable to reach the enquiry service.");
   }
 
-  if (!response.ok || response.status === 202) {
+  if (response.status !== 200 && response.status !== 201) {
     throw new Error("The enquiry was not confirmed as saved.");
   }
 
@@ -39,23 +39,22 @@ export async function submitEnquiry(
   try {
     result = await response.json();
   } catch {
-    return;
+    throw new Error("The enquiry was not confirmed as saved.");
   }
 
+  if (typeof result !== "object" || result === null || Array.isArray(result)) {
+    throw new Error("The enquiry was not confirmed as saved.");
+  }
+
+  const enquiryId = "enquiryId" in result ? result.enquiryId : undefined;
+  const saveRejected =
+    ("saved" in result && result.saved === false) ||
+    ("success" in result && result.success === false);
   if (
-    typeof result === "object" &&
-    result !== null &&
-    !Array.isArray(result)
+    saveRejected ||
+    typeof enquiryId !== "string" ||
+    enquiryId.trim().length === 0
   ) {
-    const saved = "saved" in result && result.saved === true;
-    const saveRejected =
-      ("saved" in result && result.saved === false) ||
-      (!saved && "success" in result && result.success === false);
-
-    if (saveRejected) {
-      throw new Error("The enquiry was not confirmed as saved.");
-    }
+    throw new Error("The enquiry was not confirmed as saved.");
   }
-
-  // A successful HTTP status confirms the save; notification status is optional.
 }

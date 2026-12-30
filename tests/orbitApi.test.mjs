@@ -17,20 +17,19 @@ function response(data, status = 200) {
   });
 }
 
-test("accepts a confirmed save even when email notification failed", async () => {
+test("accepts a 200 response with a valid enquiry ID and optional notification status", async () => {
   await assert.doesNotReject(
     submitEnquiry(ENQUIRY, {
       apiUrl: API_URL,
       fetcher: async () => response({
-        saved: true,
-        success: false,
+        enquiryId: "saved-entry",
         notificationSent: false,
       }),
     }),
   );
 });
 
-test("accepts a successful HTTP save with an unexpected response structure", async () => {
+test("accepts a 201 response with a valid enquiry ID", async () => {
   let requestUrl = "";
   let requestInit;
 
@@ -39,7 +38,10 @@ test("accepts a successful HTTP save with an unexpected response structure", asy
     fetcher: async (url, init) => {
       requestUrl = String(url);
       requestInit = init;
-      return response({ enquiryId: "saved-entry", notification: "queued" }, 201);
+      return response({
+        enquiryId: "saved-entry",
+        notificationSent: true,
+      }, 201);
     },
   });
 
@@ -48,19 +50,22 @@ test("accepts a successful HTTP save with an unexpected response structure", asy
   assert.deepEqual(JSON.parse(requestInit.body), ENQUIRY);
 });
 
-test("accepts a successful save response without a JSON body", async () => {
-  await assert.doesNotReject(
-    submitEnquiry(ENQUIRY, {
-      apiUrl: API_URL,
-      fetcher: async () => new Response(null, { status: 204 }),
-    }),
-  );
+test("rejects successful responses without a non-empty enquiry ID", async () => {
+  for (const body of [{}, { enquiryId: "" }, { enquiryId: "  " }]) {
+    await assert.rejects(
+      submitEnquiry(ENQUIRY, {
+        apiUrl: API_URL,
+        fetcher: async () => response(body),
+      }),
+      /not confirmed as saved/,
+    );
+  }
 });
 
 test("rejects responses that explicitly report the enquiry was not saved", async () => {
   for (const body of [
-    { saved: false, notificationSent: false },
-    { success: false },
+    { enquiryId: "saved-entry", saved: false },
+    { enquiryId: "saved-entry", success: false },
   ]) {
     await assert.rejects(
       submitEnquiry(ENQUIRY, {

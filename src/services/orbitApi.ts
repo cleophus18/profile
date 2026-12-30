@@ -5,65 +5,57 @@ export type Enquiry = {
   message: string;
 };
 
-export type EnquiryResult = {
-  notificationSent: boolean | undefined;
+type EnquiryRequestOptions = {
+  apiUrl?: string;
+  fetcher?: typeof fetch;
 };
 
-export async function submitEnquiry(enquiry: Enquiry): Promise<EnquiryResult> {
-  const apiUrl = import.meta.env.VITE_ORBIT_API_URL?.trim().replace(/\/+$/, "");
+export async function submitEnquiry(
+  enquiry: Enquiry,
+  options: EnquiryRequestOptions = {},
+): Promise<void> {
+  const apiUrl = options.apiUrl ??
+    import.meta.env.VITE_ORBIT_API_URL?.trim().replace(/\/+$/, "");
   if (!apiUrl) {
-    throw new Error("The enquiry service is not configured. Please try again later.");
+    throw new Error("The enquiry service is not configured.");
   }
 
   let response: Response;
   try {
-    response = await fetch(`${apiUrl}/api/enquiries`, {
+    response = await (options.fetcher ?? fetch)(`${apiUrl}/api/enquiries`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(enquiry),
     });
   } catch {
-    throw new Error("Unable to reach the enquiry service. Check your connection and try again.");
+    throw new Error("Unable to reach the enquiry service.");
   }
 
-  if (!response.ok) {
-    throw new Error(
-      `The enquiry could not be saved (server error ${response.status}). Please try again.`,
-    );
+  if (!response.ok || response.status === 202) {
+    throw new Error("The enquiry was not confirmed as saved.");
   }
 
   let result: unknown;
   try {
     result = await response.json();
   } catch {
-    throw new Error("The enquiry service returned an unexpected response. Please try again.");
+    return;
   }
 
   if (
-    typeof result !== "object" ||
-    result === null ||
-    Array.isArray(result)
+    typeof result === "object" &&
+    result !== null &&
+    !Array.isArray(result)
   ) {
-    throw new Error("The enquiry service returned an unexpected response. Please try again.");
+    const saved = "saved" in result && result.saved === true;
+    const saveRejected =
+      ("saved" in result && result.saved === false) ||
+      (!saved && "success" in result && result.success === false);
+
+    if (saveRejected) {
+      throw new Error("The enquiry was not confirmed as saved.");
+    }
   }
 
-  const hasSuccess = "success" in result;
-  const success = "success" in result && result.success === true;
-  const rawNotificationSent = "notificationSent" in result
-    ? result.notificationSent
-    : undefined;
-  const notificationSent =
-    typeof rawNotificationSent === "boolean"
-      ? rawNotificationSent
-      : undefined;
-
-  if (
-    (hasSuccess && !success) ||
-    (rawNotificationSent !== undefined && notificationSent === undefined) ||
-    (!success && notificationSent !== false)
-  ) {
-    throw new Error("The enquiry service returned an unexpected response. Please try again.");
-  }
-
-  return { notificationSent };
+  // A successful HTTP status confirms the save; notification status is optional.
 }

@@ -80,6 +80,7 @@ const projects: Project[] = [
 
 const birthDate = new Date(2007, 1, 18, 8, 43, 0);
 const githubUsername = "cleophus18";
+const githubProfileUrl = `https://github.com/${githubUsername}`;
 const emailAddress = "cleotshinyaleni@gmail.com";
 /** Local format, shown to the user as-is. */
 const phoneDisplay = "069 866 0259";
@@ -236,6 +237,15 @@ function App() {
   const [contactSubject, setContactSubject] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const email = emailAddress;
+  const currentRepositoryUrl = recentRepository?.html_url ?? githubProfileUrl;
+  const currentRepositoryName =
+    recentRepository?.name ??
+    (githubLoadError ? "View repositories" : "Loading repository...");
+  const currentRepositoryDescription =
+    recentRepository?.description ??
+    (githubLoadError
+      ? "The latest project could not be loaded."
+      : "Finding your latest GitHub project.");
 
   useEffect(() => {
     const loadingTimer = window.setTimeout(() => setIsLoading(false), 3000);
@@ -449,10 +459,10 @@ function App() {
                 </p>
                 <a
                   className="current-project"
-                  href="https://frameforge-7731a.web.app/"
+                  href={currentRepositoryUrl}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Currently working on Frameforge. Open the project."
+                  aria-label={`Currently working on ${currentRepositoryName}. Open the GitHub repository.`}
                 >
                   <span
                     className="current-project-indicator"
@@ -462,9 +472,11 @@ function App() {
                     <span className="current-project-label">
                       Currently working on
                     </span>
-                    <strong className="current-project-name">Frameforge</strong>
+                    <strong className="current-project-name">
+                      {currentRepositoryName}
+                    </strong>
                     <span className="current-project-description">
-                      A creative video-editing studio.
+                      {currentRepositoryDescription}
                     </span>
                   </span>
                   <span className="current-project-arrow" aria-hidden="true">

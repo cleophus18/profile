@@ -1,13 +1,19 @@
 import { useEffect } from "react";
 import SpaceBackground from "./SpaceBackground";
 import "./CertificatesPage.css";
-import firstCertificate from "../Certifications/63a818b1-84f8-4c21-b4b1-e465dfc563af.pdf?url";
-import secondCertificate from "../Certifications/a121d4fe-8b62-4109-8a4a-3666c3691f3c.pdf?url";
 
-const certificates = [
-  { title: "Certificate 1", file: firstCertificate },
-  { title: "Certificate 2", file: secondCertificate },
-];
+const certificateFiles = import.meta.glob("../Certifications/*.pdf", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const certificates = Object.entries(certificateFiles)
+  .sort(([firstPath], [secondPath]) => firstPath.localeCompare(secondPath))
+  .map(([, file], index) => ({
+    title: `Certificate ${index + 1}`,
+    file,
+  }));
 
 export default function CertificatesPage() {
   useEffect(() => {

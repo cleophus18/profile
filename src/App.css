@@ -1405,6 +1405,32 @@ em {
   gap: 20px;
 }
 
+.project-category + .project-category {
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.project-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.project-category-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.project-category-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
 .project-card {
   background: var(--paper);
   transition:
@@ -1462,7 +1488,7 @@ em {
   padding: 26px 25px 23px;
 }
 
-.project-info h3 {
+.project-info h4 {
   margin: 0 0 10px;
   font-size: 20px;
   letter-spacing: -0.04em;

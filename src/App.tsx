@@ -17,6 +17,10 @@ type Project = {
   github?: string;
   demo: string;
 };
+type ProjectGroup = {
+  title: string;
+  projects: Project[];
+};
 type GithubRepository = {
   name: string;
   html_url: string;
@@ -30,51 +34,83 @@ type SkillGroup = {
   skills: string[];
 };
 
-const projects: Project[] = [
+const projectGroups: ProjectGroup[] = [
   {
-    title: "Touchline",
-    description:
-      "An interactive game project focused on bringing the Touchline experience to life through a polished digital product.",
-    tags: ["React", "Next.js", "Node.js", "Firebase"],
-    accent: "violet",
-    icon: "✦",
-    github: "https://github.com/",
-    demo: "https://extrooww.app",
+    title: "Real Projects",
+    projects: [
+      {
+        title: "Mr Steps Up,Co",
+        description:
+          "A South African sneaker storefront featuring limited drops, a lookbook, and nationwide delivery.",
+        tags: ["E-commerce", "Sneakers", "South Africa"],
+        accent: "blue",
+        icon: "👟",
+        demo: "https://mr-stepco-up-871d3.web.app/",
+      },
+      {
+        title: "Dr T Mabirimisa Medical Centre",
+        description:
+          "A private general practice website with medical service information and appointment booking.",
+        tags: ["Healthcare", "Medical Centre", "Appointments"],
+        accent: "violet",
+        icon: "✚",
+        demo: "https://dr-t-mabirimisa.web.app/services",
+      },
+      {
+        title: "Orbit Platform",
+        description: "Explore the Orbit Platform project website.",
+        tags: ["Web app", "Platform"],
+        accent: "violet",
+        icon: "◎",
+        demo: "https://orbit-platform-2026.web.app/",
+      },
+    ],
   },
   {
-    title: "Frameforge",
-    description:
-      "A browser-based creative video studio to import footage, build timelines, and export finished edits.",
-    tags: ["Video editing", "Creative tools", "Web app"],
-    accent: "blue",
-    icon: "▶",
-    demo: "https://frameforge-7731a.web.app/",
+    title: "Games",
+    projects: [
+      {
+        title: "Touchline",
+        description:
+          "An interactive game project focused on bringing the Touchline experience to life through a polished digital product.",
+        tags: ["React", "Next.js", "Node.js", "Firebase"],
+        accent: "violet",
+        icon: "✦",
+        demo: "https://extrooww.app",
+      },
+      {
+        title: "Tic-Tac-Toe",
+        description:
+          "Challenge a browser-based opponent across four difficulty levels, from Easy to Impossible.",
+        tags: ["React", "TypeScript", "Game AI", "Minimax"],
+        accent: "orange",
+        icon: "✕ ○",
+        demo: "/tic-tac-toe",
+      },
+    ],
   },
   {
-    title: "Orbit Platform",
-    description: "Explore the Orbit Platform project website.",
-    tags: ["Web app", "Platform"],
-    accent: "violet",
-    icon: "◎",
-    demo: "https://orbit-platform-2026.web.app/",
-  },
-  {
-    title: "QR Code Generator",
-    description:
-      "Create and download QR codes for links or text, generated privately in your browser.",
-    tags: ["React", "TypeScript", "QR codes", "Client-side"],
-    accent: "blue",
-    icon: "▦",
-    demo: "/qr-generator",
-  },
-  {
-    title: "Tic-Tac-Toe",
-    description:
-      "Challenge a browser-based opponent across four difficulty levels, from Easy to Impossible.",
-    tags: ["React", "TypeScript", "Game AI", "Minimax"],
-    accent: "orange",
-    icon: "✕ ○",
-    demo: "/tic-tac-toe",
+    title: "Tools",
+    projects: [
+      {
+        title: "Frameforge",
+        description:
+          "A browser-based creative video studio to import footage, build timelines, and export finished edits.",
+        tags: ["Video editing", "Creative tools", "Web app"],
+        accent: "blue",
+        icon: "▶",
+        demo: "https://frameforge-7731a.web.app/",
+      },
+      {
+        title: "QR Code Generator",
+        description:
+          "Create and download QR codes for links or text, generated privately in your browser.",
+        tags: ["React", "TypeScript", "QR codes", "Client-side"],
+        accent: "blue",
+        icon: "▦",
+        demo: "/qr-generator",
+      },
+    ],
   },
 ];
 
@@ -622,60 +658,67 @@ function App() {
                 View all projects <span>↗</span>
               </a>
             </div>
-            <div className="project-grid">
-              {projects.map((project, index) => (
-                <article
-                  className="project-card"
-                  key={project.title}
-                  role="link"
-                  tabIndex={0}
-                  onClick={(event) => {
-                    if (!(event.target as HTMLElement).closest("a"))
-                      window.location.href = project.demo;
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter")
-                      window.location.href = project.demo;
-                  }}
-                >
-                  <div className={`project-visual ${project.accent}`}>
-                    <span className="visual-icon">{project.icon}</span>
-                    <span className="visual-lines">////</span>
-                    <span className="project-index">
-                      {String(index + 1).padStart(2, "0")} /{" "}
-                      {String(projects.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div className="project-info">
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="tags">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                    <div className="project-links">
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          GitHub <span>↗</span>
-                        </a>
-                      )}
-                      <a
-                        href={project.demo}
-                        target={project.demo.startsWith("http") ? "_blank" : undefined}
-                        rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
-                      >
-                        Live demo <span>↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            {projectGroups.map((group) => (
+              <div className="project-category" key={group.title}>
+                <div className="project-category-heading">
+                  <h3>{group.title}</h3>
+                </div>
+                <div className="project-grid">
+                  {group.projects.map((project, index) => (
+                    <article
+                      className="project-card"
+                      key={project.title}
+                      role="link"
+                      tabIndex={0}
+                      onClick={(event) => {
+                        if (!(event.target as HTMLElement).closest("a"))
+                          window.location.href = project.demo;
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter")
+                          window.location.href = project.demo;
+                      }}
+                    >
+                      <div className={`project-visual ${project.accent}`}>
+                        <span className="visual-icon">{project.icon}</span>
+                        <span className="visual-lines">////</span>
+                        <span className="project-index">
+                          {String(index + 1).padStart(2, "0")} /{" "}
+                          {String(group.projects.length).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <div className="project-info">
+                        <h4>{project.title}</h4>
+                        <p>{project.description}</p>
+                        <div className="tags">
+                          {project.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
+                        <div className="project-links">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              GitHub <span>↗</span>
+                            </a>
+                          )}
+                          <a
+                            href={project.demo}
+                            target={project.demo.startsWith("http") ? "_blank" : undefined}
+                            rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
+                          >
+                            Live demo <span>↗</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
           </section>
 
           <section className="experience section" id="achievements">
